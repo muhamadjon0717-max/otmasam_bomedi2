@@ -1,12 +1,28 @@
+{% extends 'base.html' %}
 
-<h1>Добавить курс</h1>
+{% block title %}Новый курс | IT Academy{% endblock %}
 
-<form method="POST">
-    {% csrf_token %}
+{% block content %}
+<div class="form-card">
+    <span class="eyebrow">ADMIN PANEL</span>
+    <h1>Новый курс</h1>
+    <p class="form-subtitle">Добавь новое направление обучения в академию.</p>
 
-    <input type="text" name="name" placeholder="Название курса" required>
+    <form method="POST">
+        {% csrf_token %}
 
-    <textarea name="description" placeholder="Описание курса" required></textarea>
+        <div class="field">
+            <label>Название курса</label>
+            <input type="text" name="name" placeholder="Например: Python Developer" required>
+        </div>
 
-    <button type="submit">Добавить</button>
-</form>
+        <div class="field">
+            <label>Описание курса</label>
+            <textarea name="description" placeholder="Расскажи, чему будут учиться ученики..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn full-width">＋ Создать курс</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary full-width" style="margin-top:12px;">Отмена</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,12 +1,28 @@
+{% extends 'base.html' %}
 
-<h1>Изменить курс</h1>
+{% block title %}Редактировать курс | IT Academy{% endblock %}
 
-<form method="POST">
-    {% csrf_token %}
+{% block content %}
+<div class="form-card">
+    <span class="eyebrow">ADMIN PANEL</span>
+    <h1>Изменить курс</h1>
+    <p class="form-subtitle">Обнови информацию о направлении обучения.</p>
 
-    <input type="text" name="name" value="{{ course.name }}" required>
+    <form method="POST">
+        {% csrf_token %}
 
-    <textarea name="description" required>{{ course.description }}</textarea>
+        <div class="field">
+            <label>Название курса</label>
+            <input type="text" name="name" value="{{ course.name }}" required>
+        </div>
 
-    <button type="submit">Сохранить</button>
-</form>
+        <div class="field">
+            <label>Описание курса</label>
+            <textarea name="description" required>{{ course.description }}</textarea>
+        </div>
+
+        <button type="submit" class="btn full-width">Сохранить изменения ✓</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary full-width" style="margin-top:12px;">Отмена</a>
+    </form>
+</div>
+{% endblock %}

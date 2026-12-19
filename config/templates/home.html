@@ -1,308 +1,112 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT Academy</title>
+{% block title %}Главная | IT Academy{% endblock %}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+{% block content %}
 
-        body {
-            background: #101827;
-            color: white;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
+<section class="hero">
+    <span class="eyebrow">✦ ТВОЁ БУДУЩЕЕ НАЧИНАЕТСЯ ЗДЕСЬ</span>
+    <h1>Открой мир <span class="gradient-text">IT-технологий</span></h1>
+    <p>
+        Изучай программирование, развивай навыки и создавай проекты,
+        которые меняют будущее. Твой путь в мире технологий начинается сегодня.
+    </p>
+    <a href="#courses" class="btn">Изучить курсы →</a>
+    {% if user.is_staff %}
+        <a href="{% url 'add_course' %}" class="btn btn-secondary">＋ Новый курс</a>
+    {% endif %}
+</section>
 
-        header {
-            background: #172338;
-            padding: 22px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        header h2 {
-            color: #60a5fa;
-            margin: 0;
-        }
-
-        .top-menu {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .container {
-            width: 86%;
-            margin: 40px auto;
-        }
-
-        h1 {
-            text-align: center;
-            color: #60a5fa;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #aab7ca;
-            margin-bottom: 35px;
-        }
-
-        .admin-panel {
-            background: #172338;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-        }
-
-        .admin-panel h3 {
-            color: #60a5fa;
-            margin-top: 0;
-        }
-
-        .courses {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 22px;
-        }
-
-        .card {
-            background: #172338;
-            padding: 24px;
-            border-radius: 14px;
-            border: 1px solid #263954;
-        }
-
-        .card h2 {
-            color: #60a5fa;
-        }
-
-        .card p {
-            color: #c4cede;
-            line-height: 1.6;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 11px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 14px;
-            margin: 5px 3px;
-        }
-
-        .btn:hover {
-            background: #1d4ed8;
-        }
-
-        .delete-btn {
-            background: #dc2626;
-        }
-
-        .delete-btn:hover {
-            background: #b91c1c;
-        }
-
-        .edit-btn {
-            background: #d97706;
-        }
-
-        .edit-btn:hover {
-            background: #b45309;
-        }
-
-        .logout-btn {
-            background: #dc2626;
-        }
-
-        .students {
-            margin-top: 45px;
-        }
-
-        .student-card {
-            background: #172338;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 10px;
-        }
-
-        .empty {
-            color: #aab7ca;
-            text-align: center;
-            padding: 25px;
-        }
-
-        .messages {
-            background: #173d32;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
-    <h2>IT ACADEMY</h2>
-
-    <div class="top-menu">
-        <span>👤 {{ request.user.username }}</span>
-
-        {% if request.user.is_staff %}
-            <span style="color:#4ade80;">ADMIN</span>
-        {% else %}
-            <span style="color:#60a5fa;">STUDENT</span>
-        {% endif %}
-
-        <form method="POST" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button class="btn logout-btn" type="submit">
-                Выйти
-            </button>
-        </form>
+<div class="section-heading" id="courses">
+    <div>
+        <span class="eyebrow">ОБУЧЕНИЕ</span>
+        <h2>Наши курсы</h2>
+        <p>Выбери направление и начни развиваться.</p>
     </div>
-</header>
-
-<div class="container">
-
-    <h1>Welcome to IT Academy</h1>
-    <p class="subtitle">Выбери своё направление обучения</p>
-
-    {% if messages %}
-        {% for message in messages %}
-            <div class="messages">{{ message }}</div>
-        {% endfor %}
+    {% if user.is_staff %}
+        <a href="{% url 'add_course' %}" class="btn">＋ Добавить курс</a>
     {% endif %}
-
-    <!-- Панель администратора -->
-    {% if request.user.is_staff %}
-
-        <div class="admin-panel">
-            <h3>⚙ Панель администратора</h3>
-
-            <a href="{% url 'add_course' %}" class="btn">
-                ➕ Добавить курс
-            </a>
-
-            <a href="{% url 'add_student' %}" class="btn">
-                ➕ Добавить студента
-            </a>
-        </div>
-
-    {% endif %}
-
-    <!-- Курсы -->
-    <h2>Наши курсы</h2>
-
-    <div class="courses">
-
-        {% for course in courses %}
-
-            <div class="card">
-
-                <h2>{{ course.name }}</h2>
-
-                <p>{{ course.description }}</p>
-
-                <a href="{% url 'course_detail' course.id %}" class="btn">
-                    Подробнее
-                </a>
-
-                {% if request.user.is_staff %}
-
-                    <a href="{% url 'edit_course' course.id %}"
-                       class="btn edit-btn">
-                        ✏ Изменить
-                    </a>
-
-                    <form method="POST"
-                          action="{% url 'delete_course' course.id %}"
-                          onsubmit="return confirm('Удалить этот курс?');">
-                        {% csrf_token %}
-
-                        <button type="submit" class="btn delete-btn">
-                            🗑 Удалить
-                        </button>
-                    </form>
-
-                {% else %}
-
-                    <form method="POST"
-                          action="{% url 'enroll_course' course.id %}">
-                        {% csrf_token %}
-
-                        <button type="submit" class="btn">
-                            Записаться на курс
-                        </button>
-                    </form>
-
-                {% endif %}
-
-            </div>
-
-        {% empty %}
-
-            <p class="empty">Пока курсов нет.</p>
-
-        {% endfor %}
-
-    </div>
-
-    <!-- Студенты -->
-    {% if request.user.is_staff %}
-
-        <div class="students">
-
-            <h2>👨‍🎓 Список студентов</h2>
-
-            {% for student in students %}
-
-                <div class="student-card">
-
-                    <strong>{{ student.user.username }}</strong>
-
-                    <a href="{% url 'edit_student' student.id %}"
-                       class="btn edit-btn">
-                        Изменить
-                    </a>
-
-                    <form method="POST"
-                          action="{% url 'delete_student' student.id %}"
-                          style="display:inline;"
-                          onsubmit="return confirm('Удалить студента?');">
-                        {% csrf_token %}
-
-                        <button type="submit" class="btn delete-btn">
-                            Удалить
-                        </button>
-                    </form>
-
-                </div>
-
-            {% empty %}
-
-                <p class="empty">Студентов пока нет.</p>
-
-            {% endfor %}
-
-        </div>
-
-    {% endif %}
-
 </div>
 
-</body>
-</html>
+<div class="grid">
+    {% for course in courses %}
+        <div class="glass-card">
+            <div class="card-icon">💻</div>
+            <span class="tag">IT COURSE</span>
+            <h3>{{ course.name }}</h3>
+            <p>{{ course.description|truncatewords:25 }}</p>
+            <div class="actions">
+                <a href="{% url 'course_detail' course.id %}" class="btn">Подробнее →</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'edit_course' course.id %}" class="btn btn-secondary btn-small">Изменить</a>
+                    <form method="POST" action="{% url 'delete_course' course.id %}"
+                          onsubmit="return confirm('Удалить этот курс?');">
+                        {% csrf_token %}
+                        <button class="btn btn-danger btn-small" type="submit">Удалить</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty-state">
+            <h3>Пока нет курсов</h3>
+            <p>Скоро здесь появятся новые направления обучения.</p>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="section-heading">
+    <div>
+        <span class="eyebrow">НАШЕ СООБЩЕСТВО</span>
+        <h2>Ученики академии</h2>
+        <p>Люди, которые уже делают шаг к своему будущему.</p>
+    </div>
+    {% if user.is_staff %}
+        <a href="{% url 'add_student' %}" class="btn">＋ Добавить ученика</a>
+    {% endif %}
+</div>
+
+<div class="grid">
+    {% for student in students %}
+        <div class="glass-card">
+            <div class="card-icon">👨‍🎓</div>
+            <span class="tag">STUDENT</span>
+            <h3>
+                {% if student.full_name %}
+                    {{ student.full_name }}
+                {% else %}
+                    {{ student.user.username }}
+                {% endif %}
+            </h3>
+            <p>Номер ученика: {{ student.student_number|default:student.user.username }}</p>
+            <p>Место проживания: {{ student.residence|default:"Не указано" }}</p>
+
+            <p class="info-line">
+                Курсы:
+                {% for enrollment in student.enrollment_set.all %}
+                    {{ enrollment.course.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Пока нет записей
+                {% endfor %}
+            </p>
+
+            {% if user.is_staff %}
+                <div class="actions">
+                    <a href="{% url 'edit_student' student.id %}" class="btn btn-secondary btn-small">Изменить</a>
+                    <form method="POST" action="{% url 'delete_student' student.id %}"
+                          onsubmit="return confirm('Удалить этого ученика?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-small">Удалить</button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    {% empty %}
+        <div class="empty-state">
+            <h3>Пока нет учеников</h3>
+            <p>Список учеников появится здесь.</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

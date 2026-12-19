@@ -1,165 +1,65 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Регистрация | IT Academy</title>
+{% block title %}Регистрация | IT Academy{% endblock %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+{% block content %}
 
-        body {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #080d1b, #151d3b, #25205b);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            padding: 20px;
-        }
+<div class="form-card">
 
-        .register-box {
-            width: 100%;
-            max-width: 420px;
-            background: rgba(255, 255, 255, 0.07);
-            padding: 40px;
-            border-radius: 22px;
-            border: 1px solid rgba(255,255,255,0.12);
-            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
-        }
+    <span class="eyebrow">IT ACADEMY</span>
 
-        h1 {
-            text-align: center;
-            margin-bottom: 10px;
-            font-size: 30px;
-        }
+    <h1>Создай аккаунт</h1>
 
-        .subtitle {
-            text-align: center;
-            color: #aab3d1;
-            margin-bottom: 30px;
-        }
-
-        label {
-            display: block;
-            margin: 15px 0 8px;
-            color: #dce2ff;
-        }
-
-        input {
-            width: 100%;
-            padding: 14px;
-            border-radius: 10px;
-            border: 1px solid #424b78;
-            background: #111a35;
-            color: white;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #7775ff;
-        }
-
-        button {
-            width: 100%;
-            padding: 15px;
-            margin-top: 25px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #536dfe, #9747ff);
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px #536dfe66;
-        }
-
-        .links {
-            text-align: center;
-            margin-top: 25px;
-            color: #aab3d1;
-        }
-
-        a {
-            color: #9294ff;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .errors {
-            color: #ff8585;
-            margin-top: 12px;
-            font-size: 13px;
-        }
-
-        .back {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="register-box">
-
-    <h1>IT ACADEMY</h1>
-    <p class="subtitle">Создай свой аккаунт</p>
+    <p class="form-subtitle">
+        Заполни данные и присоединяйся к нашей академии!
+    </p>
 
     <form method="POST">
         {% csrf_token %}
 
-        <label>Username</label>
-        {{ form.username }}
+        {% for field in form %}
+            <div class="field">
 
-        {% if form.username.errors %}
-            <div class="errors">{{ form.username.errors }}</div>
-        {% endif %}
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
 
-        <label>Password</label>
-        {{ form.password1 }}
+                {{ field }}
 
-        {% if form.password1.errors %}
-            <div class="errors">{{ form.password1.errors }}</div>
-        {% endif %}
+                {% if field.help_text %}
+                    <span class="helptext">
+                        {{ field.help_text|safe }}
+                    </span>
+                {% endif %}
 
-        <label>Confirm password</label>
-        {{ form.password2 }}
+                {% if field.errors %}
+                    <div class="error">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
 
-        {% if form.password2.errors %}
-            <div class="errors">{{ form.password2.errors }}</div>
-        {% endif %}
+            </div>
+        {% endfor %}
 
         {% if form.non_field_errors %}
-            <div class="errors">{{ form.non_field_errors }}</div>
+            <div class="error">
+                {{ form.non_field_errors }}
+            </div>
         {% endif %}
 
-        <button type="submit">Зарегистрироваться</button>
+        <button type="submit" class="btn full-width">
+            Зарегистрироваться ✦
+        </button>
+
     </form>
 
-    <div class="links">
+    <p class="info-line" style="text-align:center; margin-top:22px;">
         Уже есть аккаунт?
-        <a href="{% url 'login' %}">Войти</a>
-    </div>
-
-    <a class="back" href="{% url 'home' %}">← На главную</a>
+        <a href="{% url 'login' %}" style="color:#c4b5fd;font-weight:700;">
+            Войти
+        </a>
+    </p>
 
 </div>
 
-</body>
-</html>
+{% endblock %}

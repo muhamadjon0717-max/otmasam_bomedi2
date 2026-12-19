@@ -1,93 +1,54 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ course.name }} — IT Академия</title>
+{% extends 'base.html' %}
 
-    <style>
-        body {
-            margin: 0;
-            padding: 40px;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #0b1020, #171b3b);
-            color: white;
-        }
+{% block title %}{{ course.name }} | IT Academy{% endblock %}
 
-        .container {
-            max-width: 850px;
-            margin: auto;
-            padding: 35px;
-            background: #171e38;
-            border-radius: 20px;
-        }
+{% block content %}
 
-        h1 {
-            color: #a78bfa;
-        }
+<a href="{% url 'home' %}" class="btn btn-secondary btn-small">← Назад на главную</a>
 
-        .description {
-            color: #cbd5e1;
-            font-size: 18px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 12px 20px;
-            margin-top: 15px;
-            border-radius: 10px;
-            background: #7655e8;
-            color: white;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-        }
-
-        .student {
-            padding: 12px;
-            margin: 10px 0;
-            background: #252e4d;
-            border-radius: 10px;
-        }
-
-        a.back {
-            color: #a78bfa;
-            text-decoration: none;
-        }
-    </style>
-</head>
-
-<body>
-<div class="container">
-
-    <a class="back" href="{% url 'home' %}">← На главную</a>
-
+<div class="hero" style="margin-top:25px;">
+    <span class="eyebrow">IT ACADEMY · COURSE</span>
+    <div style="font-size:55px;margin-bottom:20px;">🚀</div>
     <h1>{{ course.name }}</h1>
+    <p>{{ course.description }}</p>
 
-    <p class="description">{{ course.description }}</p>
-
-    <h2>Ученики курса</h2>
-
-    {% for enrollment in enrollments %}
-        <div class="student">
-            {{ enrollment.student.user.username }}
-        </div>
-    {% empty %}
-        <p>Пока никто не записался на этот курс.</p>
-    {% endfor %}
-
-    {% if not request.user.is_staff %}
+    {% if not user.is_staff %}
         <form method="POST" action="{% url 'enroll_course' course.id %}">
             {% csrf_token %}
-            <button class="button" type="submit">Записаться на курс</button>
+            <button type="submit" class="btn">Записаться на курс →</button>
         </form>
+    {% else %}
+        <a href="{% url 'edit_course' course.id %}" class="btn">Изменить курс</a>
     {% endif %}
-
-    {% if request.user.is_staff %}
-        <a class="button" href="{% url 'add_student' %}">
-            + Добавить ученика
-        </a>
-    {% endif %}
-
 </div>
-</body>
-</html>
+
+<div class="section-heading">
+    <div>
+        <span class="eyebrow">COMMUNITY</span>
+        <h2>Записанные ученики</h2>
+        <p>Ученики, которые проходят этот курс.</p>
+    </div>
+</div>
+
+<div class="grid">
+    {% for enrollment in enrollments %}
+        <div class="glass-card">
+            <div class="card-icon">👨‍🎓</div>
+            <h3>
+                {% if enrollment.student.full_name %}
+                    {{ enrollment.student.full_name }}
+                {% else %}
+                    {{ enrollment.student.user.username }}
+                {% endif %}
+            </h3>
+            <p>Номер: {{ enrollment.student.student_number|default:enrollment.student.user.username }}</p>
+        </div>
+    {% empty %}
+        <div class="empty-state">
+            <h3>Пока никто не записался</h3>
+            <p>Стань одним из первых учеников этого курса!</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

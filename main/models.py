@@ -14,8 +14,29 @@ class Course(models.Model):
 class Student(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
 
+    student_number = models.CharField(
+        max_length=20,
+        unique=True,
+        null=True,
+        blank=True,
+        default=None
+    )
+
+    full_name = models.CharField(
+        max_length=150,
+        blank=True,
+        default=''
+    )
+
+    residence = models.CharField(
+        max_length=200,
+        blank=True,
+        default=''
+    )
+
     def __str__(self):
-        return self.user.username
+        return self.full_name or self.user.username
+
 
 
 class Enrollment(models.Model):
@@ -23,4 +44,5 @@ class Enrollment(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
 
     def __str__(self):
-        return self.student.user.username + " - " + self.course.name
+        return str(self.student) + " - " + self.course.name
+

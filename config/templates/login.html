@@ -1,158 +1,36 @@
+{% extends 'base.html' %}
 
-```html
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход | IT Academy</title>
+{% block title %}Вход | IT Academy{% endblock %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f172a, #312e81, #1e3a8a);
-            color: white;
-        }
-
-        .container {
-            width: 380px;
-            max-width: 90%;
-            padding: 35px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 10px;
-            color: #60a5fa;
-        }
-
-        .subtitle {
-            text-align: center;
-            margin-bottom: 25px;
-            color: #cbd5e1;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            margin-bottom: 20px;
-            border: 1px solid #475569;
-            border-radius: 10px;
-            background: #0f172a;
-            color: white;
-            font-size: 15px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #60a5fa;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #2563eb, #7c3aed);
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
-        }
-
-        .register {
-            text-align: center;
-            margin-top: 20px;
-            color: #cbd5e1;
-        }
-
-        a {
-            color: #60a5fa;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .error {
-            color: #fca5a5;
-            margin-bottom: 15px;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>IT Academy</h1>
-
-    <p class="subtitle">Вход в личный кабинет</p>
+{% block content %}
+<div class="form-card">
+    <span class="eyebrow">С РАДОСТЬЮ ВИДИМ СНОВА</span>
+    <h1>С возвращением!</h1>
+    <p class="form-subtitle">Войди в свой аккаунт, чтобы продолжить обучение.</p>
 
     <form method="POST">
         {% csrf_token %}
 
-        {% if form.errors %}
-            <p class="error">Неправильный username или пароль!</p>
+        {% for field in form %}
+            <div class="field">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="error">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            <div class="error">{{ form.non_field_errors }}</div>
         {% endif %}
 
-        <label for="username">Username</label>
-        <input
-            type="text"
-            name="username"
-            id="username"
-            placeholder="Введите username"
-            required
-        >
-
-        <label for="password">Пароль</label>
-        <input
-            type="password"
-            name="password"
-            id="password"
-            placeholder="Введите пароль"
-            required
-        >
-
-        <button type="submit">Войти</button>
+        <button type="submit" class="btn full-width">Войти в аккаунт →</button>
     </form>
 
-    <div class="register">
+    <p class="info-line" style="text-align:center; margin-top:22px;">
         Нет аккаунта?
-        <a href="{% url 'register' %}">Зарегистрироваться</a>
-    </div>
-
+        <a href="{% url 'register' %}" style="color:#c4b5fd;font-weight:700;">Создать аккаунт</a>
+    </p>
 </div>
-
-</body>
-</html>
-```
+{% endblock %}

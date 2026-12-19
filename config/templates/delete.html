@@ -1,20 +1,35 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Delete student</title>
-</head>
-<body style="background:#101827;color:white;font-family:Arial;padding:40px;">
+{% extends 'base.html' %}
 
-<h2>Delete {{ student.name }}?</h2>
+{% block title %}Удаление | IT Academy{% endblock %}
 
-<form method="POST">
-    {% csrf_token %}
-    <button type="submit">Yes, delete</button>
-</form>
+{% block content %}
+<div class="form-card">
+    <div style="text-align:center;">
+        <div style="font-size:60px;margin-bottom:20px;">⚠️</div>
 
-<br>
-<a href="/">Cancel</a>
+        <span class="eyebrow">ADMIN PANEL</span>
 
-</body>
-</html>
+        <h1>Удалить запись?</h1>
+
+        <p class="form-subtitle">
+            Ты действительно хочешь удалить эту запись?
+            Это действие нельзя отменить.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger full-width">
+                Да, удалить
+            </button>
+
+            <a href="{% url 'home' %}"
+               class="btn btn-secondary full-width"
+               style="margin-top:12px;">
+                Отмена
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

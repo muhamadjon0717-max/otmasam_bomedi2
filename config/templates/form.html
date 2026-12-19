@@ -1,50 +1,50 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student form</title>
-    <style>
-        body {
-            background: #101827;
-            color: white;
-            font-family: Arial;
-            padding: 40px;
-        }
-        form {
-            background: #1e293b;
-            padding: 25px;
-            max-width: 400px;
-            border-radius: 12px;
-        }
-        input {
-            padding: 12px;
-            width: 90%;
-            margin: 10px 0;
-            border-radius: 6px;
-        }
-        button {
-            padding: 12px 25px;
-            background: #2563eb;
-            color: white;
-            border: 0;
-            border-radius: 6px;
-        }
-    </style>
-</head>
-<body>
+{% extends 'base.html' %}
 
-<h1>{{ title }}</h1>
+{% block title %}Форма | IT Academy{% endblock %}
 
-<form method="POST">
-    {% csrf_token %}
+{% block content %}
+<div class="form-card">
+    <span class="eyebrow">IT ACADEMY · ADMIN</span>
 
-    {{ form.as_p }}
+    <h1>{% block form_title %}Заполнить форму{% endblock %}</h1>
 
-    <button type="submit">Save</button>
-</form>
+    <p class="form-subtitle">
+        Заполни необходимые поля и сохрани изменения.
+    </p>
 
-<br>
-<a href="/">Back to home</a>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
 
-</body>
-</html>
+        {% for field in form %}
+            <div class="field">
+                <label>{{ field.label }}</label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <span class="helptext">{{ field.help_text }}</span>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="error">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            <div class="error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <button type="submit" class="btn full-width">
+            Сохранить изменения ✓
+        </button>
+
+        <a href="{% url 'home' %}"
+           class="btn btn-secondary full-width"
+           style="margin-top:12px;">
+            Отмена
+        </a>
+    </form>
+</div>
+{% endblock %}

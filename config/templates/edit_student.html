@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Изменить ученика | IT Academy{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <span class="eyebrow">ADMIN PANEL</span>
+    <h1>Данные ученика</h1>
+    <p class="form-subtitle">Измени информацию об ученике.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="field">
+            <label>ФИО ученика</label>
+            <input type="text" name="full_name" value="{{ student.full_name }}" required>
+        </div>
+
+        <div class="field">
+            <label>Номер ученика</label>
+            <input type="text" name="student_number" value="{{ student.student_number }}" required>
+        </div>
+
+        <div class="field">
+            <label>Место проживания</label>
+            <input type="text" name="residence" value="{{ student.residence }}" required>
+        </div>
+
+        <button type="submit" class="btn full-width">Сохранить изменения ✓</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary full-width" style="margin-top:12px;">Отмена</a>
+    </form>
+</div>
+{% endblock %}
